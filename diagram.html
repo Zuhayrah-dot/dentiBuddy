@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Chatbot System Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; /* Space between diagram elements */
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .diagram-node {
+            background-color: #e0f2fe; /* Lighter blue for nodes */
+            border: 2px solid #90cdf4; /* Blue border */
+            border-radius: 12px;
+            padding: 20px 30px;
+            text-align: center;
+            font-weight: 600;
+            color: #2c5282; /* Darker blue text */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            width: fit-content; /* Adjust width to content */
+            min-width: 200px;
+            position: relative;
+        }
+
+        .diagram-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 20px solid #63b3ed; /* Blue arrow color */
+            margin: 10px 0;
+        }
+
+        .sub-nodes {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Align text to the left within the sub-node */
+            margin-top: 10px;
+            font-size: 0.9em;
+            font-weight: 400;
+            color: #4a5568; /* Gray text for sub-nodes */
+            text-align: left;
+            width: 100%; /* Ensure sub-nodes take full width of parent */
+        }
+
+        .sub-nodes li {
+            margin-bottom: 5px;
+            list-style: none; /* Remove default list style */
+            padding-left: 10px; /* Indent sub-items */
+            position: relative;
+        }
+
+        .sub-nodes li::before {
+            content: '•'; /* Custom bullet point */
+            color: #63b3ed; /* Blue bullet point */
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="container">
+        <div class="diagram-node">
+            User (Teen) 🧑‍💻
+        </div>
+        <div class="arrow"></div>
+        <div class="diagram-node">
+            Chat UI (HTML + CSS + JS) 💬
+        </div>
+        <div class="arrow"></div>
+        <div class="diagram-node">
+            JS Logic Layer 🧠
+            <ul class="sub-nodes">
+                <li>Session memory (age, step)</li>
+                <li>Option-based response flow</li>
+                <li>Message formatting engine</li>
+            </ul>
+        </div>
+        <div class="arrow"></div>
+        <div class="diagram-node">
+            Structured Knowledge Base 📚
+            <div class="sub-nodes">
+                (notebooklm_data.js)
+            </div>
+        </div>
+        <div class="arrow"></div>
+        <div class="diagram-node">
+            Response Generator ✨
+            <ul class="sub-nodes">
+                <li>Chooses topic based on context</li>
+                <li>Loads emoji-rich, age-specific answers</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentiBuddy - Your Oral Health Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .landing-page {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .landing-page h1 {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .landing-page .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .features {
+            display: grid;
+            gap: 20px;
+            margin: 40px 0;
+            text-align: left;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-2px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+        
+        .feature-text h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .feature-text p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.6);
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        
+        /* Chatbot styles (initially hidden) */
+        .chatbot-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            height: 600px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .back-button {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .chat-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: messageSlideIn 0.5s forwards;
+        }
+        
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .bot-message {
+            background: white;
+            padding: 15px;
+            border-radius: 15px 15px 15px 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .bot-message:before {
+            content: '🦷';
+            position: absolute;
+            left: -10px;
+            top: -5px;
+            background: #4facfe;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .user-message {
+            background: #4facfe;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 15px 15px 5px 15px;
+            margin-left: 50px;
+            text-align: right;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .option-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .option-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .custom-input-button {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .custom-input-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .custom-input-button:before {
+            content: '✍️';
+            margin-right: 8px;
+        }
+        
+        .typing-indicator {
+            display: none;
+            background: white;
+            padding: 15px;
+            border-radius: 15px 15px 15px 5px;
+            margin-bottom: 15px;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .input-container input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .input-container button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .input-container button:hover {
+            background: #5a67d8;
+        }
+        
+        .question-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            outline: none;
+            font-size: 14px;
+            margin-top: 10px;
+            resize: vertical;
+            min-height: 60px;
+            font-family: inherit;
+        }
+        
+        .question-input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.3);
+        }
+        
+        .submit-question-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .submit-question-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <h1>🦷 DentiBuddy</h1>
+        <p class="subtitle">Your friendly AI assistant for oral health questions</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-text">
+                    <h3>Personalized for You</h3>
+                    <p>Age-appropriate answers that speak your language</p>
+                </div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <div class="feature-text">
+                    <h3>Easy Conversations</h3>
+                    <p>Click preset options OR type your own questions naturally</p>
+                </div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <div class="feature-text">
+                    <h3>Evidence-Based Info</h3>
+                    <p>Reliable dental health information from trusted sources</p>
+                </div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                    <h3>Instant Answers</h3>
+                    <p>Get quick help with symptoms, prevention, and care tips</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="cta-button" onclick="startChat()">
+            Start Chatting with DentiBuddy! 💬
+        </button>
+        
+        <div class="footer-note">
+            <p><strong>Note:</strong> DentiBuddy provides educational information only. Always consult with a dentist or healthcare professional for medical advice.</p>
+        </div>
+    </div>
+    
+    <!-- Chatbot Interface -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chat-header">
+            <button class="back-button" onclick="goBack()">← Back</button>
+            <h1>🦷 DentiBuddy</h1>
+            <p>Your friendly dental health assistant</p>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message">
+                <div class="bot-message">
+                    Hey there! 👋 I'm DentiBuddy, your friendly oral health assistant! I'm here to help you learn about taking care of your teeth and gums in a fun way!
+                    <div class="input-container">
+                        <input type="number" id="ageInput" placeholder="How old are you?" min="10" max="19">
+                        <button onclick="setAge()">Let's Go!</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userAge = null;
+        let currentStep = 'age';
+        
+        // Sample oral health knowledge base with expanded content for custom questions
+        const knowledgeBase = {
+            whatIsOralHealth: {
+                teen: "Oral health is basically keeping your mouth, teeth, and gums healthy! It's super important because your mouth is connected to your whole body's health. When you have good oral health, you can eat, speak, and smile confidently! 😊",
+                younger: "Oral health means keeping your teeth and gums clean and healthy! It helps you chew food, talk clearly, and have a bright smile! 🦷✨"
+            },
+            commonProblems: {
+                teen: "The most common issues teens face are cavities (holes in teeth), gingivitis (swollen gums), and bad breath. These usually happen when bacteria build up from not brushing or flossing enough. The good news? They're totally preventable! 💪",
+                younger: "Kids often get cavities (tiny holes in teeth) and sometimes their gums get red or puffy. This happens when we don't brush our teeth well enough, and the sugar bugs (bacteria) start making trouble! 🦠"
+            },
+            prevention: {
+                teen: "Prevention is actually pretty easy! Brush twice daily with fluoride toothpaste, floss daily (I know, everyone says it but it really works!), limit sugary drinks and snacks, and see your dentist every 6 months. Pro tip: if you have braces, be extra careful with cleaning! 🪥",
+                younger: "Keep your teeth healthy by brushing in the morning and before bed, eating healthy foods like fruits and veggies, and visiting the dentist regularly. Try to limit candy and soda - your teeth will thank you! 🍎"
+            },
+            // Responses for common custom questions
+            customResponses: {
+                braces: {
+                    teen: "Braces can be a pain (literally!), but they're worth it! Keep them super clean - food gets stuck easily and can cause cavities or bad breath. Use a special orthodontic toothbrush, floss threaders, and consider a water flosser. The discomfort usually goes away after a few days when you get them tightened. Hang in there! 🦷✨",
+                    younger: "Braces help make your teeth straight and beautiful! They might feel weird at first, but you'll get used to them. Be extra careful when brushing around the metal parts, and avoid sticky or hard foods that might break them. Soon you'll have an amazing smile! 😊"
+                },
+                toothache: {
+                    teen: "Tooth pain is your mouth's way of saying 'Help me!' It could be a cavity, sensitivity, or something more serious. Rinse with warm salt water, use a cold compress on the outside of your cheek, and avoid very hot or cold foods. Most importantly - tell a parent and see a dentist ASAP! 🚨",
+                    younger: "When your tooth hurts, it's trying to tell you something's wrong! Tell a grown-up right away so they can help you feel better. You can rinse with warm water and put something cold on your cheek, but a dentist is the best person to fix it! 🏥"
+                },
+                whitening: {
+                    teen: "Want whiter teeth? Start with the basics - good brushing and flossing remove stains naturally! Avoid things that stain like coffee, soda, and smoking. Some whitening toothpastes work, but be careful with DIY tricks you see online - they can damage your teeth. If you want professional whitening, talk to your dentist first! ✨",
+                    younger: "The best way to keep teeth white is to brush them well every day! Eating healthy foods and drinking water instead of dark sodas helps too. Your natural teeth are already beautiful - focus on keeping them clean and healthy! 🦷"
+                }
+            }
+        };
+        
+        function startChat() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('chatbotContainer').style.display = 'flex';
+        }
+        
+        function goBack() {
+            document.getElementById('chatbotContainer').style.display = 'none';
+            document.getElementById('landingPage').style.display = 'block';
+            
+            // Reset chat state
+            userAge = null;
+            currentStep = 'age';
+            document.getElementById('ageInput').value = '';
+            
+            // Clear all messages except the first one
+            const messagesContainer = document.getElementById('chatMessages');
+            const firstMessage = messagesContainer.children[0];
+            messagesContainer.innerHTML = '';
+            messagesContainer.appendChild(firstMessage);
+            messagesContainer.appendChild(document.getElementById('typingIndicator'));
+        }
+        
+        function setAge() {
+            const age = parseInt(document.getElementById('ageInput').value);
+            if (age >= 10 && age <= 19) {
+                userAge = age;
+                currentStep = 'main';
+                
+                addUserMessage(`I'm ${age} years old!`);
+                
+                setTimeout(() => {
+                    const greeting = age >= 15 ? 
+                        `Awesome! Since you're ${age}, I'll keep things real with you. What would you like to know about oral health?` :
+                        `Cool! Since you're ${age}, I'll explain things in a way that's perfect for you. What do you want to learn about your teeth?`;
+                    
+                    addBotMessage(greeting, getMainMenuOptions());
+                }, 1000);
+            } else {
+                alert('Please enter an age between 10-19!');
+            }
+        }
+        
+        function getMainMenuOptions() {
+            return [
+                { text: "What is oral health anyway?", action: "whatIsOralHealth" },
+                { text: "What problems could I have?", action: "commonProblems" },
+                { text: "How do I prevent problems?", action: "prevention" },
+                { text: "I have a specific symptom...", action: "symptoms" },
+                { text: "✍️ Ask my own question", action: "customQuestion", isCustom: true }
+            ];
+        }
+        
+        function addUserMessage(text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            messageDiv.innerHTML = `<div class="user-message">${text}</div>`;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function addBotMessage(text, options = null) {
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                const messagesContainer = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                
+                let optionsHtml = '';
+                if (options) {
+                    optionsHtml = '<div class="options-container">';
+                    options.forEach(option => {
+                        const buttonClass = option.isCustom ? 'custom-input-button' : 'option-button';
+                        optionsHtml += `<button class="${buttonClass}" onclick="handleOptionClick('${option.action}', '${option.text.replace(/'/g, '&#39;')}')">${option.text}</button>`;
+                    });
+                    optionsHtml += '</div>';
+                }
+                
+                messageDiv.innerHTML = `
+                    <div class="bot-message">
+                        ${text}
+                        ${optionsHtml}
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1500);
+        }
+        
+        function addCustomQuestionInput() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            
+            const ageGroup = userAge >= 15 ? 'teen' : 'younger';
+            const placeholder = ageGroup === 'teen' ? 
+                "e.g., How do I deal with braces? Why do my teeth hurt? How can I make my teeth whiter?" :
+                "e.g., Why do I need to brush my teeth? What foods are bad for my teeth?";
+                
+            messageDiv.innerHTML = `
+                <div class="bot-message">
+                    ${ageGroup === 'teen' ? 
+                        "What's on your mind? Ask me anything about oral health!" :
+                        "What would you like to know? I'm here to help with any teeth questions!"
+                    }
+                    <textarea class="question-input" id="customQuestionInput" placeholder="${placeholder}"></textarea>
+                    <button class="submit-question-btn" onclick="submitCustomQuestion()">Ask Away! 🚀</button>
+                </div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Focus on the input
+            setTimeout(() => {
+                document.getElementById('customQuestionInput').focus();
+            }, 100);
+        }
+        
+        function submitCustomQuestion() {
+            const input = document.getElementById('customQuestionInput');
+            const question = input.value.trim();
+            
+            if (!question) {
+                alert('Please enter a question!');
+                return;
+            }
+            
+            addUserMessage(question);
+            
+            setTimeout(() => {
+                const response = generateCustomResponse(question);
+                const nextOptions = [
+                    { text: "✍️ Ask another question", action: "customQuestion", isCustom: true },
+                    { text: "Back to main menu", action: "mainMenu" }
+                ];
+                
+                addBotMessage(response, nextOptions);
+            }, 1000);
+        }
+        
+        function generateCustomResponse(question) {
+            const ageGroup = userAge >= 15 ? 'teen' : 'younger';
+            const lowerQuestion = question.toLowerCase();
+            
+            // Check for keywords and provide relevant responses
+            if (lowerQuestion.includes('brace') || lowerQuestion.includes('orthodont')) {
+                return knowledgeBase.customResponses.braces[ageGroup];
+            }
+            
+            if (lowerQuestion.includes('hurt') || lowerQuestion.includes('pain') || lowerQuestion.includes('ache')) {
+                return knowledgeBase.customResponses.toothache[ageGroup];
+            }
+            
+            if (lowerQuestion.includes('white') || lowerQuestion.includes('stain') || lowerQuestion.includes('yellow')) {
+                return knowledgeBase.customResponses.whitening[ageGroup];
+            }
+            
+            if (lowerQuestion.includes('brush') || lowerQuestion.includes('clean') || lowerQuestion.includes('how often')) {
+                return ageGroup === 'teen' ? 
+                    "Great question! You should brush at least twice a day - morning and before bed - for two minutes each time. Use a fluoride toothpaste and don't brush too hard (it can damage your gums). Replace your toothbrush every 3-4 months or after being sick! 🪥" :
+                    "You should brush your teeth in the morning when you wake up and at night before bed! Brush for as long as it takes to sing 'Happy Birthday' twice. Make sure to brush all around your teeth, even the ones in the back! 🎵";
+            }
+            
+            if (lowerQuestion.includes('floss') || lowerQuestion.includes('between teeth')) {
+                return ageGroup === 'teen' ? 
+                    "Flossing is super important! It cleans the spots your toothbrush can't reach between your teeth. Try to floss once a day - I know it's annoying at first, but it gets easier! If regular floss is tricky, try floss picks or a water flosser. Your gums might bleed at first but that'll stop once they get healthier! 🧵" :
+                    "Flossing helps clean between your teeth where your toothbrush can't go! Ask a grown-up to help you learn how to do it properly. There are special floss picks that might be easier for you to use! 🦷";
+            }
+            
+            if (lowerQuestion.includes('sugar') || lowerQuestion.includes('candy') || lowerQuestion.includes('soda')) {
+                return ageGroup === 'teen' ? 
+                    "Sugar feeds the bad bacteria in your mouth, which then produce acid that creates cavities. You don't have to give up sweets completely, but try to limit them and rinse with water afterward. The worst thing is sipping sugary drinks slowly - that bathes your teeth in sugar for hours! 🍭" :
+                    "Sugar is like food for the bad germs in your mouth, and when they eat it, they make stuff that can hurt your teeth! It's okay to have treats sometimes, but try to eat them quickly and then rinse your mouth with water. Fruits are much better sweet treats for your teeth! 🍎";
+            }
+            
+            if (lowerQuestion.includes('dentist') || lowerQuestion.includes('scared') || lowerQuestion.includes('afraid')) {
+                return ageGroup === 'teen' ? 
+                    "Dentist anxiety is totally normal! The key is finding a dentist you trust and communicating your concerns. Modern dentistry is way less scary than you might think, and they have lots of ways to make you comfortable. Remember, regular checkups prevent bigger, scarier problems later! 😌" :
+                    "It's normal to feel nervous about the dentist! But dentists are like tooth doctors - they want to help keep your teeth healthy and feeling good. They have special tools to make sure you don't feel any pain. Bringing a favorite stuffed animal or asking questions can help you feel braver! 🧸";
+            }
+            
+            // Default response for unrecognized questions
+            return ageGroup === 'teen' ? 
+                `That's a really interesting question about "${question}"! While I might not have specific info about that exact topic, I'd recommend checking with your dentist or a trusted health website like the American Dental Association (ADA.org) for detailed answers. Is there something from my main topics I can help you with?` :
+                `That's a great question! I might not know everything about "${question}", but your dentist or a grown-up can help you find the answer. They know lots about keeping teeth healthy! Want to ask me about something else I know about?`;
+        }
+        
+        function handleOptionClick(action, text) {
+            if (action === 'customQuestion') {
+                addUserMessage(text);
+                setTimeout(() => {
+                    addCustomQuestionInput();
+                }, 1000);
+                return;
+            }
+            
+            addUserMessage(text);
+            
+            setTimeout(() => {
+                const ageGroup = userAge >= 15 ? 'teen' : 'younger';
+                let response = '';
+                let nextOptions = [];
+                
+                switch(action) {
+                    case 'whatIsOralHealth':
+                        response = knowledgeBase.whatIsOralHealth[ageGroup];
+                        nextOptions = [
+                            { text: "Tell me about common problems", action: "commonProblems" },
+                            { text: "How can I prevent issues?", action: "prevention" },
+                            { text: "✍️ Ask my own question", action: "customQuestion", isCustom: true },
+                            { text: "Back to main menu", action: "mainMenu" }
+                        ];
+                        break;
+                        
+                    case 'commonProblems':
+                        response = knowledgeBase.commonProblems[ageGroup];
+                        nextOptions = [
+                            { text: "How do I prevent these?", action: "prevention" },
+                            { text: "What about symptoms?", action: "symptoms" },
+                            { text: "✍️ Ask my own question", action: "customQuestion", isCustom: true },
+                            { text: "Back to main menu", action: "mainMenu" }
+                        ];
+                        break;
+                        
+                    case 'prevention':
+                        response = knowledgeBase.prevention[ageGroup];
+                        nextOptions = [
+                            { text: "What if I already have symptoms?", action: "symptoms" },
+                            { text: "Learn about oral health basics", action: "whatIsOralHealth" },
+                            { text: "✍️ Ask my own question", action: "customQuestion", isCustom: true },
+                            { text: "Back to main menu", action: "mainMenu" }
+                        ];
+                        break;
+                        
+                    case 'symptoms':
+                        response = ageGroup === 'teen' ? 
+                            "If you're experiencing tooth pain, bleeding gums, bad breath that won't go away, or sensitivity to hot/cold, don't ignore it! These could be signs of cavities, gum disease, or other issues. The sooner you address them, the easier they are to fix. Talk to a parent about seeing a dentist! 🩺" :
+                            "If your teeth hurt, your gums bleed when you brush, or you have really bad breath, tell a grown-up! These might mean you need to see the dentist. Don't worry - dentists are there to help make your teeth feel better! 🏥";
+                        nextOptions = [
+                            { text: "How can I prevent this?", action: "prevention" },
+                            { text: "Learn about common problems", action: "commonProblems" },
+                            { text: "✍️ Ask my own question", action: "customQuestion", isCustom: true },
+                            { text: "Back to main menu", action: "mainMenu" }
+                        ];
+                        break;
+                        
+                    case 'mainMenu':
+                        response = "What else would you like to know?";
+                        nextOptions = getMainMenuOptions();
+                        break;
+                }
+                
+                addBotMessage(response, nextOptions);
+            }, 1000);
+        }
+        
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+        
+        // Allow enter key to submit age
+        document.getElementById('ageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                setAge();
+            }
+        });
+        
+        // Handle enter key in custom question input (when it exists)
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.id === 'customQuestionInput') {
+                if (e.shiftKey) {
+                    // Allow Shift+Enter for new line
+                    return;
+                }
+                e.preventDefault();
+                submitCustomQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
